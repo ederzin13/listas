@@ -15,8 +15,6 @@ type CategorySection = {
   data: Motorcycle[];
 };
 
-// let data = MOTORCYCLES;
-
 function groupByCategory(motorcycles: Motorcycle[]): CategorySection[] {
   //acc = acumulador --> começa como um array vazio
   //motorcycle = cada item do array / moto atual
@@ -45,27 +43,14 @@ export default function List() {
   const sections = groupByCategory(MOTORCYCLES);
 
   return (
-    // <FlatList
-    //   data={data}
-    //   initialNumToRender={10}
-    //   maxToRenderPerBatch={10}
-    //   windowSize={10}
-    //   renderItem={({ item }) => (
-    //     <View style={style.container}>
-    //       <Text style={style.brand}>{item.brand}</Text>
-    //       <Text>{item.category}</Text>
-    //       <Text>{item.model}</Text>
-    //       <Text>{item.year}</Text>
-    //     </View>
-    //   )}
-    // />
-
     <SectionList
       sections={sections}
+      initialNumToRender={10}
+      maxToRenderPerBatch={10}
       keyExtractor={(item) => item.id}
       renderItem={({ item }) => (
-        <View style={style.container}>
-          <Text style={style.brand}>{item.brand}</Text>
+        <View style={styles.container}>
+          <Text style={styles.brand}>{item.brand}</Text>
           <Text>{item.category}</Text>
           <Text>{item.model}</Text>
           <Text>{item.year}</Text>
@@ -73,15 +58,13 @@ export default function List() {
       )}
       stickySectionHeadersEnabled={true}
       renderSectionHeader={({ section: { title } }) => (
-        <Text style={{ fontSize: 24, fontWeight: "bold", marginBottom: 10 }}>
-          {title}
-        </Text>
+        <Text style={styles.section}>{title}</Text>
       )}
     />
   );
 }
 
-const style = StyleSheet.create({
+const styles = StyleSheet.create({
   container: {
     height: "auto",
     width: 300,
@@ -99,5 +82,15 @@ const style = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: "#ccc",
     marginBottom: 10,
+  },
+
+  section: {
+    fontSize: 24,
+    padding: 10,
+    fontWeight: "bold",
+    marginBottom: 10,
+    backgroundColor: "#a62323",
+    borderRadius: 20,
+    color: "#fff",
   },
 });
